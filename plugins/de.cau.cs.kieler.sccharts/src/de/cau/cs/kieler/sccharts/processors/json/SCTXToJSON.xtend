@@ -246,9 +246,10 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
             transformed.reference.targetFile = state.reference.target?.eResource()?.URI?.toString
             // TODO: maybe add structure to the binding.
             transformed.reference.parameters = bindings.map [
-                sourceExpression.serializeHR + " to " + targetValuedObject.serializeHR + (targetIndices?.map [
-                    "[" + it.serializeHR + "]"
-                ]?.join() ?: "")
+                val source = it.sourceExpression.serializeHR;
+                val target = it.targetValuedObject.name
+                val targetIndices = (it.targetIndices?.map["[" + it.serializeHR + "]"]?.join() ?: "")
+                source + " to " + target + targetIndices
             ]
         }
 
@@ -323,7 +324,8 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
         switch (declaration) {
             VariableDeclaration:
                 declaration.valuedObjects.map [
-                    transformVariable(declaration.type, declaration.input, declaration.output, declaration.const)
+                    transformVariable(declaration.type, declaration.input, declaration.output, declaration.const,
+                        declaration.hostType)
                 ]
             ScheduleDeclaration: {
                 environment.warnings.add(
@@ -344,11 +346,13 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
 
     }
 
-    def Variable transformVariable(ValuedObject v, ValueType t, boolean isInput, boolean isOutput, boolean isConst) {
+    def Variable transformVariable(ValuedObject v, ValueType t, boolean isInput, boolean isOutput, boolean isConst,
+        String hostType) {
         val transformed = new Variable()
 
         transformed.id = v.name
-        transformed.type = t.literal
+        // TODO: maybe we should explicitly declare this to be a host type somehow, maybe by introducing a separate field in the schema.
+        transformed.type = t == ValueType.HOST ? hostType : t.literal
         transformed.initialValue = v.initialValue?.serializeHR()?.toString()
         transformed.isInput = isInput
         transformed.isOutput = isOutput
