@@ -1100,6 +1100,31 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+// Entry rule entryRuleAtomicValuedExpression
+entryRuleAtomicValuedExpression
+:
+{ before(grammarAccess.getAtomicValuedExpressionRule()); }
+	 ruleAtomicValuedExpression
+{ after(grammarAccess.getAtomicValuedExpressionRule()); } 
+	 EOF 
+;
+
+// Rule AtomicValuedExpression
+ruleAtomicValuedExpression 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getAlternatives()); }
+		(rule__AtomicValuedExpression__Alternatives)
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 // Entry rule entryRuleModule
 entryRuleModule
 :
@@ -3094,31 +3119,6 @@ ruleAtomicExpression
 		{ before(grammarAccess.getAtomicExpressionAccess().getAlternatives()); }
 		(rule__AtomicExpression__Alternatives)
 		{ after(grammarAccess.getAtomicExpressionAccess().getAlternatives()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-// Entry rule entryRuleAtomicValuedExpression
-entryRuleAtomicValuedExpression
-:
-{ before(grammarAccess.getAtomicValuedExpressionRule()); }
-	 ruleAtomicValuedExpression
-{ after(grammarAccess.getAtomicValuedExpressionRule()); } 
-	 EOF 
-;
-
-// Rule AtomicValuedExpression
-ruleAtomicValuedExpression 
-	@init {
-		int stackSize = keepStackSize();
-	}
-	:
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getAlternatives()); }
-		(rule__AtomicValuedExpression__Alternatives)
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getAlternatives()); }
 	)
 ;
 finally {
@@ -6003,6 +6003,63 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+rule__AtomicValuedExpression__Alternatives
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getIntValueParserRuleCall_0()); }
+		ruleIntValue
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getIntValueParserRuleCall_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getFloatValueParserRuleCall_1()); }
+		ruleFloatValue
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getFloatValueParserRuleCall_1()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getStringValueParserRuleCall_2()); }
+		ruleStringValue
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getStringValueParserRuleCall_2()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getVectorValueParserRuleCall_3()); }
+		ruleVectorValue
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getVectorValueParserRuleCall_3()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getNullValueParserRuleCall_4()); }
+		ruleNullValue
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getNullValueParserRuleCall_4()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getJsonValueParserRuleCall_5()); }
+		ruleJsonValue
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getJsonValueParserRuleCall_5()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getGroup_6()); }
+		(rule__AtomicValuedExpression__Group_6__0)
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getGroup_6()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getAtomicValuedExpressionAccess().getAtomicExpressionParserRuleCall_7()); }
+		ruleAtomicExpression
+		{ after(grammarAccess.getAtomicValuedExpressionAccess().getAtomicExpressionParserRuleCall_7()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 rule__SclEffectAssignment__ExpressionAlternatives_1_0
 	@init {
 		int stackSize = keepStackSize();
@@ -7020,57 +7077,6 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-rule__AtomicValuedExpression__Alternatives
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getIntValueParserRuleCall_0()); }
-		ruleIntValue
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getIntValueParserRuleCall_0()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getFloatValueParserRuleCall_1()); }
-		ruleFloatValue
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getFloatValueParserRuleCall_1()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getStringValueParserRuleCall_2()); }
-		ruleStringValue
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getStringValueParserRuleCall_2()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getVectorValueParserRuleCall_3()); }
-		ruleVectorValue
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getVectorValueParserRuleCall_3()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getNullValueParserRuleCall_4()); }
-		ruleNullValue
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getNullValueParserRuleCall_4()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getGroup_5()); }
-		(rule__AtomicValuedExpression__Group_5__0)
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getGroup_5()); }
-	)
-	|
-	(
-		{ before(grammarAccess.getAtomicValuedExpressionAccess().getAtomicExpressionParserRuleCall_6()); }
-		ruleAtomicExpression
-		{ after(grammarAccess.getAtomicValuedExpressionAccess().getAtomicExpressionParserRuleCall_6()); }
-	)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
 rule__ValuedObjectTestExpression__Alternatives
 	@init {
 		int stackSize = keepStackSize();
@@ -7866,15 +7872,21 @@ rule__ValueType__Alternatives
 	)
 	|
 	(
-		{ before(grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_5()); }
-		('clock')
-		{ after(grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_5()); }
+		{ before(grammarAccess.getValueTypeAccess().getJSONEnumLiteralDeclaration_5()); }
+		('json')
+		{ after(grammarAccess.getValueTypeAccess().getJSONEnumLiteralDeclaration_5()); }
 	)
 	|
 	(
-		{ before(grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_6()); }
+		{ before(grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_6()); }
+		('clock')
+		{ after(grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_6()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_7()); }
 		('clock-time')
-		{ after(grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_6()); }
+		{ after(grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_7()); }
 	)
 ;
 finally {
@@ -21068,6 +21080,87 @@ rule__PrimitiveDeclarationWOSemicolon__Group_8__1__Impl
 	{ before(grammarAccess.getPrimitiveDeclarationWOSemicolonAccess().getValuedObjectsAssignment_8_1()); }
 	(rule__PrimitiveDeclarationWOSemicolon__ValuedObjectsAssignment_8_1)
 	{ after(grammarAccess.getPrimitiveDeclarationWOSemicolonAccess().getValuedObjectsAssignment_8_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+
+rule__AtomicValuedExpression__Group_6__0
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__AtomicValuedExpression__Group_6__0__Impl
+	rule__AtomicValuedExpression__Group_6__1
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__AtomicValuedExpression__Group_6__0__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getAtomicValuedExpressionAccess().getLeftParenthesisKeyword_6_0()); }
+	'('
+	{ after(grammarAccess.getAtomicValuedExpressionAccess().getLeftParenthesisKeyword_6_0()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__AtomicValuedExpression__Group_6__1
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__AtomicValuedExpression__Group_6__1__Impl
+	rule__AtomicValuedExpression__Group_6__2
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__AtomicValuedExpression__Group_6__1__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getAtomicValuedExpressionAccess().getValuedExpressionParserRuleCall_6_1()); }
+	ruleValuedExpression
+	{ after(grammarAccess.getAtomicValuedExpressionAccess().getValuedExpressionParserRuleCall_6_1()); }
+)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__AtomicValuedExpression__Group_6__2
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	rule__AtomicValuedExpression__Group_6__2__Impl
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__AtomicValuedExpression__Group_6__2__Impl
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+(
+	{ before(grammarAccess.getAtomicValuedExpressionAccess().getRightParenthesisKeyword_6_2()); }
+	')'
+	{ after(grammarAccess.getAtomicValuedExpressionAccess().getRightParenthesisKeyword_6_2()); }
 )
 ;
 finally {
@@ -39296,87 +39389,6 @@ rule__AtomicExpression__Group_1__2__Impl
 	{ before(grammarAccess.getAtomicExpressionAccess().getRightParenthesisKeyword_1_2()); }
 	')'
 	{ after(grammarAccess.getAtomicExpressionAccess().getRightParenthesisKeyword_1_2()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-
-rule__AtomicValuedExpression__Group_5__0
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__AtomicValuedExpression__Group_5__0__Impl
-	rule__AtomicValuedExpression__Group_5__1
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__AtomicValuedExpression__Group_5__0__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getAtomicValuedExpressionAccess().getLeftParenthesisKeyword_5_0()); }
-	'('
-	{ after(grammarAccess.getAtomicValuedExpressionAccess().getLeftParenthesisKeyword_5_0()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__AtomicValuedExpression__Group_5__1
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__AtomicValuedExpression__Group_5__1__Impl
-	rule__AtomicValuedExpression__Group_5__2
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__AtomicValuedExpression__Group_5__1__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getAtomicValuedExpressionAccess().getValuedExpressionParserRuleCall_5_1()); }
-	ruleValuedExpression
-	{ after(grammarAccess.getAtomicValuedExpressionAccess().getValuedExpressionParserRuleCall_5_1()); }
-)
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__AtomicValuedExpression__Group_5__2
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-	rule__AtomicValuedExpression__Group_5__2__Impl
-;
-finally {
-	restoreStackSize(stackSize);
-}
-
-rule__AtomicValuedExpression__Group_5__2__Impl
-	@init {
-		int stackSize = keepStackSize();
-	}
-:
-(
-	{ before(grammarAccess.getAtomicValuedExpressionAccess().getRightParenthesisKeyword_5_2()); }
-	')'
-	{ after(grammarAccess.getAtomicValuedExpressionAccess().getRightParenthesisKeyword_5_2()); }
 )
 ;
 finally {

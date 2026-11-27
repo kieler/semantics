@@ -4468,6 +4468,77 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//CommentAnnotatonSL
 		public RuleCall getAnnotationsCommentAnnotatonSLParserRuleCall_9_0() { return cAnnotationsCommentAnnotatonSLParserRuleCall_9_0; }
 	}
+	public class AtomicValuedExpressionElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.sccharts.text.SCTX.AtomicValuedExpression");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cIntValueParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cFloatValueParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cStringValueParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cVectorValueParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
+		private final RuleCall cNullValueParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
+		private final RuleCall cJsonValueParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
+		private final Group cGroup_6 = (Group)cAlternatives.eContents().get(6);
+		private final Keyword cLeftParenthesisKeyword_6_0 = (Keyword)cGroup_6.eContents().get(0);
+		private final RuleCall cValuedExpressionParserRuleCall_6_1 = (RuleCall)cGroup_6.eContents().get(1);
+		private final Keyword cRightParenthesisKeyword_6_2 = (Keyword)cGroup_6.eContents().get(2);
+		private final RuleCall cAtomicExpressionParserRuleCall_7 = (RuleCall)cAlternatives.eContents().get(7);
+		
+		// // new: clocks for timed automata
+		//@Override
+		//AtomicValuedExpression returns kexpressions::Expression:
+		//    IntValue
+		//    | FloatValue
+		//    | StringValue
+		//    | VectorValue
+		//    | NullValue
+		//    | JsonValue
+		//    | '(' ValuedExpression ')'
+		//    | AtomicExpression;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//IntValue
+		//| FloatValue
+		//| StringValue
+		//| VectorValue
+		//| NullValue
+		//| JsonValue
+		//| '(' ValuedExpression ')'
+		//| AtomicExpression
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//IntValue
+		public RuleCall getIntValueParserRuleCall_0() { return cIntValueParserRuleCall_0; }
+		
+		//FloatValue
+		public RuleCall getFloatValueParserRuleCall_1() { return cFloatValueParserRuleCall_1; }
+		
+		//StringValue
+		public RuleCall getStringValueParserRuleCall_2() { return cStringValueParserRuleCall_2; }
+		
+		//VectorValue
+		public RuleCall getVectorValueParserRuleCall_3() { return cVectorValueParserRuleCall_3; }
+		
+		//NullValue
+		public RuleCall getNullValueParserRuleCall_4() { return cNullValueParserRuleCall_4; }
+		
+		//JsonValue
+		public RuleCall getJsonValueParserRuleCall_5() { return cJsonValueParserRuleCall_5; }
+		
+		//'(' ValuedExpression ')'
+		public Group getGroup_6() { return cGroup_6; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_6_0() { return cLeftParenthesisKeyword_6_0; }
+		
+		//ValuedExpression
+		public RuleCall getValuedExpressionParserRuleCall_6_1() { return cValuedExpressionParserRuleCall_6_1; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_6_2() { return cRightParenthesisKeyword_6_2; }
+		
+		//AtomicExpression
+		public RuleCall getAtomicExpressionParserRuleCall_7() { return cAtomicExpressionParserRuleCall_7; }
+	}
 	public class HiddenKeywordsElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.sccharts.text.SCTX.HiddenKeywords");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
@@ -4748,22 +4819,26 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cFLOATFloatKeyword_3_0 = (Keyword)cFLOATEnumLiteralDeclaration_3.eContents().get(0);
 		private final EnumLiteralDeclaration cSTRINGEnumLiteralDeclaration_4 = (EnumLiteralDeclaration)cAlternatives.eContents().get(4);
 		private final Keyword cSTRINGStringKeyword_4_0 = (Keyword)cSTRINGEnumLiteralDeclaration_4.eContents().get(0);
-		private final EnumLiteralDeclaration cCLOCKEnumLiteralDeclaration_5 = (EnumLiteralDeclaration)cAlternatives.eContents().get(5);
-		private final Keyword cCLOCKClockKeyword_5_0 = (Keyword)cCLOCKEnumLiteralDeclaration_5.eContents().get(0);
-		private final EnumLiteralDeclaration cTIMEEnumLiteralDeclaration_6 = (EnumLiteralDeclaration)cAlternatives.eContents().get(6);
-		private final Keyword cTIMEClockTimeKeyword_6_0 = (Keyword)cTIMEEnumLiteralDeclaration_6.eContents().get(0);
+		private final EnumLiteralDeclaration cJSONEnumLiteralDeclaration_5 = (EnumLiteralDeclaration)cAlternatives.eContents().get(5);
+		private final Keyword cJSONJsonKeyword_5_0 = (Keyword)cJSONEnumLiteralDeclaration_5.eContents().get(0);
+		private final EnumLiteralDeclaration cCLOCKEnumLiteralDeclaration_6 = (EnumLiteralDeclaration)cAlternatives.eContents().get(6);
+		private final Keyword cCLOCKClockKeyword_6_0 = (Keyword)cCLOCKEnumLiteralDeclaration_6.eContents().get(0);
+		private final EnumLiteralDeclaration cTIMEEnumLiteralDeclaration_7 = (EnumLiteralDeclaration)cAlternatives.eContents().get(7);
+		private final Keyword cTIMEClockTimeKeyword_7_0 = (Keyword)cTIMEEnumLiteralDeclaration_7.eContents().get(0);
 		
 		//@Override
 		//enum ValueType returns kexpressions::ValueType:
 		//    PURE="pure" | BOOL="bool" |
 		//    INT="int" | FLOAT="float" |
 		//    STRING="string" |
+		//    JSON="json" |
 		//    CLOCK="clock" | TIME="clock-time";
 		public EnumRule getRule() { return rule; }
 		
 		//PURE="pure" | BOOL="bool" |
 		//INT="int" | FLOAT="float" |
 		//STRING="string" |
+		//JSON="json" |
 		//CLOCK="clock" | TIME="clock-time"
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
@@ -4797,24 +4872,29 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//"string"
 		public Keyword getSTRINGStringKeyword_4_0() { return cSTRINGStringKeyword_4_0; }
 		
+		//JSON="json"
+		public EnumLiteralDeclaration getJSONEnumLiteralDeclaration_5() { return cJSONEnumLiteralDeclaration_5; }
+		
+		//"json"
+		public Keyword getJSONJsonKeyword_5_0() { return cJSONJsonKeyword_5_0; }
+		
 		//CLOCK="clock"
-		public EnumLiteralDeclaration getCLOCKEnumLiteralDeclaration_5() { return cCLOCKEnumLiteralDeclaration_5; }
+		public EnumLiteralDeclaration getCLOCKEnumLiteralDeclaration_6() { return cCLOCKEnumLiteralDeclaration_6; }
 		
 		//"clock"
-		public Keyword getCLOCKClockKeyword_5_0() { return cCLOCKClockKeyword_5_0; }
+		public Keyword getCLOCKClockKeyword_6_0() { return cCLOCKClockKeyword_6_0; }
 		
 		//TIME="clock-time"
-		public EnumLiteralDeclaration getTIMEEnumLiteralDeclaration_6() { return cTIMEEnumLiteralDeclaration_6; }
+		public EnumLiteralDeclaration getTIMEEnumLiteralDeclaration_7() { return cTIMEEnumLiteralDeclaration_7; }
 		
 		//"clock-time"
-		public Keyword getTIMEClockTimeKeyword_6_0() { return cTIMEClockTimeKeyword_6_0; }
+		public Keyword getTIMEClockTimeKeyword_7_0() { return cTIMEClockTimeKeyword_7_0; }
 	}
 	public class PrimitiveValueTypeElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.sccharts.text.SCTX.PrimitiveValueType");
 		private final EnumLiteralDeclaration cPRIMITIVEEnumLiteralDeclaration = (EnumLiteralDeclaration)rule.eContents().get(1);
 		private final Keyword cPRIMITIVEPrimitiveKeyword_0 = (Keyword)cPRIMITIVEEnumLiteralDeclaration.eContents().get(0);
 		
-		// // new: clocks for timed automata
 		//enum PrimitiveValueType returns kexpressions::ValueType:
 		//    PRIMITIVE="primitive";
 		public EnumRule getRule() { return rule; }
@@ -4875,6 +4955,7 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final HistoryTypeElements eHistoryType;
 	private final DeferredTypeElements eDeferredType;
 	private final ValueTypeElements eValueType;
+	private final AtomicValuedExpressionElements pAtomicValuedExpression;
 	private final PrimitiveValueTypeElements ePrimitiveValueType;
 	private final HiddenKeywordsElements pHiddenKeywords;
 	
@@ -4956,6 +5037,7 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.eHistoryType = new HistoryTypeElements();
 		this.eDeferredType = new DeferredTypeElements();
 		this.eValueType = new ValueTypeElements();
+		this.pAtomicValuedExpression = new AtomicValuedExpressionElements();
 		this.ePrimitiveValueType = new PrimitiveValueTypeElements();
 		this.pHiddenKeywords = new HiddenKeywordsElements();
 	}
@@ -5770,6 +5852,7 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	//    PURE="pure" | BOOL="bool" |
 	//    INT="int" | FLOAT="float" |
 	//    STRING="string" |
+	//    JSON="json" |
 	//    CLOCK="clock" | TIME="clock-time";
 	public ValueTypeElements getValueTypeAccess() {
 		return eValueType;
@@ -5780,6 +5863,24 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	// // new: clocks for timed automata
+	//@Override
+	//AtomicValuedExpression returns kexpressions::Expression:
+	//    IntValue
+	//    | FloatValue
+	//    | StringValue
+	//    | VectorValue
+	//    | NullValue
+	//    | JsonValue
+	//    | '(' ValuedExpression ')'
+	//    | AtomicExpression;
+	public AtomicValuedExpressionElements getAtomicValuedExpressionAccess() {
+		return pAtomicValuedExpression;
+	}
+	
+	public ParserRule getAtomicValuedExpressionRule() {
+		return getAtomicValuedExpressionAccess().getRule();
+	}
+	
 	//enum PrimitiveValueType returns kexpressions::ValueType:
 	//    PRIMITIVE="primitive";
 	public PrimitiveValueTypeElements getPrimitiveValueTypeAccess() {
@@ -7455,26 +7556,6 @@ public class SCTXGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	public ParserRule getAtomicExpressionRule() {
 		return getAtomicExpressionAccess().getRule();
-	}
-	
-	//// Atomic Valued Expression Rule
-	//// An atomic valued expression is either a simple int float or string literal, another valued expression
-	//// encapsulated in braces, or a atomic expression.
-	//// Basically, the rule chain may start over again at this point.
-	//AtomicValuedExpression returns Expression:
-	//    IntValue
-	//    | FloatValue
-	//    | StringValue
-	//    | VectorValue
-	//    | NullValue
-	//    | '(' ValuedExpression ')'
-	//    | AtomicExpression;
-	public KExpressionsGrammarAccess.AtomicValuedExpressionElements getAtomicValuedExpressionAccess() {
-		return gaKExpressions.getAtomicValuedExpressionAccess();
-	}
-	
-	public ParserRule getAtomicValuedExpressionRule() {
-		return getAtomicValuedExpressionAccess().getRule();
 	}
 	
 	//// Boolean expression with scheduling directives.

@@ -69,6 +69,7 @@ public class SCTXParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getSpecialAccessExpressionAccess().getAlternatives(), "rule__SpecialAccessExpression__Alternatives");
 			builder.put(grammarAccess.getStateAccessExpressionAccess().getAlternatives_2_0(), "rule__StateAccessExpression__Alternatives_2_0");
 			builder.put(grammarAccess.getGenericParameterDeclarationAccess().getAlternatives_2(), "rule__GenericParameterDeclaration__Alternatives_2");
+			builder.put(grammarAccess.getAtomicValuedExpressionAccess().getAlternatives(), "rule__AtomicValuedExpression__Alternatives");
 			builder.put(grammarAccess.getHiddenKeywordsAccess().getAlternatives(), "rule__HiddenKeywords__Alternatives");
 			builder.put(grammarAccess.getSclEffectAssignmentAccess().getExpressionAlternatives_1_0(), "rule__SclEffectAssignment__ExpressionAlternatives_1_0");
 			builder.put(grammarAccess.getConditionalAccess().getExpressionAlternatives_2_0(), "rule__Conditional__ExpressionAlternatives_2_0");
@@ -111,7 +112,6 @@ public class SCTXParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getNegExpressionAccess().getAlternatives(), "rule__NegExpression__Alternatives");
 			builder.put(grammarAccess.getTernaryOperationAccess().getAlternatives(), "rule__TernaryOperation__Alternatives");
 			builder.put(grammarAccess.getAtomicExpressionAccess().getAlternatives(), "rule__AtomicExpression__Alternatives");
-			builder.put(grammarAccess.getAtomicValuedExpressionAccess().getAlternatives(), "rule__AtomicValuedExpression__Alternatives");
 			builder.put(grammarAccess.getValuedObjectTestExpressionAccess().getAlternatives(), "rule__ValuedObjectTestExpression__Alternatives");
 			builder.put(grammarAccess.getValuedObjectTestExpressionAccess().getOperatorAlternatives_0_1_0(), "rule__ValuedObjectTestExpression__OperatorAlternatives_0_1_0");
 			builder.put(grammarAccess.getReferenceCallAccess().getAlternatives_4(), "rule__ReferenceCall__Alternatives_4");
@@ -283,6 +283,7 @@ public class SCTXParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getGenericParameterDeclarationAccess().getGroup_2_2(), "rule__GenericParameterDeclaration__Group_2_2__0");
 			builder.put(grammarAccess.getPrimitiveDeclarationWOSemicolonAccess().getGroup(), "rule__PrimitiveDeclarationWOSemicolon__Group__0");
 			builder.put(grammarAccess.getPrimitiveDeclarationWOSemicolonAccess().getGroup_8(), "rule__PrimitiveDeclarationWOSemicolon__Group_8__0");
+			builder.put(grammarAccess.getAtomicValuedExpressionAccess().getGroup_6(), "rule__AtomicValuedExpression__Group_6__0");
 			builder.put(grammarAccess.getSCLProgramAccess().getGroup(), "rule__SCLProgram__Group__0");
 			builder.put(grammarAccess.getModuleAccess().getGroup(), "rule__Module__Group__0");
 			builder.put(grammarAccess.getPauseAccess().getGroup(), "rule__Pause__Group__0");
@@ -515,7 +516,6 @@ public class SCTXParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getSfbyExpressionAccess().getGroup_1_1(), "rule__SfbyExpression__Group_1_1__0");
 			builder.put(grammarAccess.getSfbyExpressionAccess().getGroup_1_2(), "rule__SfbyExpression__Group_1_2__0");
 			builder.put(grammarAccess.getAtomicExpressionAccess().getGroup_1(), "rule__AtomicExpression__Group_1__0");
-			builder.put(grammarAccess.getAtomicValuedExpressionAccess().getGroup_5(), "rule__AtomicValuedExpression__Group_5__0");
 			builder.put(grammarAccess.getBoolScheduleExpressionAccess().getGroup(), "rule__BoolScheduleExpression__Group__0");
 			builder.put(grammarAccess.getBoolScheduleExpressionAccess().getGroup_1(), "rule__BoolScheduleExpression__Group_1__0");
 			builder.put(grammarAccess.getValuedObjectTestExpressionAccess().getGroup_0(), "rule__ValuedObjectTestExpression__Group_0__0");

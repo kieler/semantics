@@ -39,6 +39,7 @@ import de.cau.cs.kieler.kexpressions.VariableDeclaration
 import de.cau.cs.kieler.kexpressions.VectorValue
 import java.util.Iterator
 import java.util.List
+import de.cau.cs.kieler.kexpressions.JsonObjectValue
 
 /**
  * Serialization of KExpressions.
@@ -299,6 +300,13 @@ class KExpressionsSerializeExtensions {
     // Expand a int expression value.
     def dispatch CharSequence serialize(IntValue expression) {
         expression.value.toString
+    }
+    
+    // Expand a json object expression value.
+    def dispatch CharSequence serialize(JsonObjectValue expression) {
+        "{" + expression.membersMap.entrySet.map[
+            "\"" + key + "\": " + value.serialize 
+        ].join(",") + "}"
     }
 
     // Expand a float expression value.

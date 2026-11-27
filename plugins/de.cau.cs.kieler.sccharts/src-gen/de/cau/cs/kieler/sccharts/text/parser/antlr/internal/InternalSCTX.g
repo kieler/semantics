@@ -6694,6 +6694,130 @@ rulePrimitiveDeclarationWOSemicolon returns [EObject current=null]
 	)
 ;
 
+// Entry rule entryRuleAtomicValuedExpression
+entryRuleAtomicValuedExpression returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getAtomicValuedExpressionRule()); }
+	iv_ruleAtomicValuedExpression=ruleAtomicValuedExpression
+	{ $current=$iv_ruleAtomicValuedExpression.current; }
+	EOF;
+
+// Rule AtomicValuedExpression
+ruleAtomicValuedExpression returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		{
+			/* */
+		}
+		{
+			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getIntValueParserRuleCall_0());
+		}
+		this_IntValue_0=ruleIntValue
+		{
+			$current = $this_IntValue_0.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			/* */
+		}
+		{
+			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getFloatValueParserRuleCall_1());
+		}
+		this_FloatValue_1=ruleFloatValue
+		{
+			$current = $this_FloatValue_1.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			/* */
+		}
+		{
+			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getStringValueParserRuleCall_2());
+		}
+		this_StringValue_2=ruleStringValue
+		{
+			$current = $this_StringValue_2.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			/* */
+		}
+		{
+			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getVectorValueParserRuleCall_3());
+		}
+		this_VectorValue_3=ruleVectorValue
+		{
+			$current = $this_VectorValue_3.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			/* */
+		}
+		{
+			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getNullValueParserRuleCall_4());
+		}
+		this_NullValue_4=ruleNullValue
+		{
+			$current = $this_NullValue_4.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			/* */
+		}
+		{
+			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getJsonValueParserRuleCall_5());
+		}
+		this_JsonValue_5=ruleJsonValue
+		{
+			$current = $this_JsonValue_5.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		(
+			otherlv_6='('
+			{
+				newLeafNode(otherlv_6, grammarAccess.getAtomicValuedExpressionAccess().getLeftParenthesisKeyword_6_0());
+			}
+			{
+				/* */
+			}
+			{
+				newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getValuedExpressionParserRuleCall_6_1());
+			}
+			this_ValuedExpression_7=ruleValuedExpression
+			{
+				$current = $this_ValuedExpression_7.current;
+				afterParserOrEnumRuleCall();
+			}
+			otherlv_8=')'
+			{
+				newLeafNode(otherlv_8, grammarAccess.getAtomicValuedExpressionAccess().getRightParenthesisKeyword_6_2());
+			}
+		)
+		    |
+		{
+			/* */
+		}
+		{
+			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getAtomicExpressionParserRuleCall_7());
+		}
+		this_AtomicExpression_9=ruleAtomicExpression
+		{
+			$current = $this_AtomicExpression_9.current;
+			afterParserOrEnumRuleCall();
+		}
+	)
+;
+
 // Entry rule entryRuleModule
 entryRuleModule returns [EObject current=null]:
 	{ newCompositeNode(grammarAccess.getModuleRule()); }
@@ -16381,7 +16505,7 @@ ruleTernaryOperation returns [EObject current=null]
 							$current,
 							"subExpressions",
 							lv_subExpressions_1_0,
-							"de.cau.cs.kieler.kexpressions.KExpressions.AtomicValuedExpression");
+							"de.cau.cs.kieler.sccharts.text.SCTX.AtomicValuedExpression");
 						afterParserOrEnumRuleCall();
 					}
 				)
@@ -16419,7 +16543,7 @@ ruleTernaryOperation returns [EObject current=null]
 							$current,
 							"subExpressions",
 							lv_subExpressions_3_0,
-							"de.cau.cs.kieler.kexpressions.KExpressions.AtomicValuedExpression");
+							"de.cau.cs.kieler.sccharts.text.SCTX.AtomicValuedExpression");
 						afterParserOrEnumRuleCall();
 					}
 				)
@@ -16443,7 +16567,7 @@ ruleTernaryOperation returns [EObject current=null]
 								$current,
 								"subExpressions",
 								lv_subExpressions_5_0,
-								"de.cau.cs.kieler.kexpressions.KExpressions.AtomicValuedExpression");
+								"de.cau.cs.kieler.sccharts.text.SCTX.AtomicValuedExpression");
 							afterParserOrEnumRuleCall();
 						}
 					)
@@ -16751,7 +16875,7 @@ ruleSfbyExpression returns [EObject current=null]
 								$current,
 								"subExpressions",
 								lv_subExpressions_3_0,
-								"de.cau.cs.kieler.kexpressions.KExpressions.AtomicValuedExpression");
+								"de.cau.cs.kieler.sccharts.text.SCTX.AtomicValuedExpression");
 							afterParserOrEnumRuleCall();
 						}
 					)
@@ -16776,7 +16900,7 @@ ruleSfbyExpression returns [EObject current=null]
 								$current,
 								"subExpressions",
 								lv_subExpressions_5_0,
-								"de.cau.cs.kieler.kexpressions.KExpressions.AtomicValuedExpression");
+								"de.cau.cs.kieler.sccharts.text.SCTX.AtomicValuedExpression");
 							afterParserOrEnumRuleCall();
 						}
 					)
@@ -16917,118 +17041,6 @@ ruleAtomicExpression returns [EObject current=null]
 		this_TextExpression_10=ruleTextExpression
 		{
 			$current = $this_TextExpression_10.current;
-			afterParserOrEnumRuleCall();
-		}
-	)
-;
-
-// Entry rule entryRuleAtomicValuedExpression
-entryRuleAtomicValuedExpression returns [EObject current=null]:
-	{ newCompositeNode(grammarAccess.getAtomicValuedExpressionRule()); }
-	iv_ruleAtomicValuedExpression=ruleAtomicValuedExpression
-	{ $current=$iv_ruleAtomicValuedExpression.current; }
-	EOF;
-
-// Rule AtomicValuedExpression
-ruleAtomicValuedExpression returns [EObject current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		{
-			/* */
-		}
-		{
-			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getIntValueParserRuleCall_0());
-		}
-		this_IntValue_0=ruleIntValue
-		{
-			$current = $this_IntValue_0.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		{
-			/* */
-		}
-		{
-			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getFloatValueParserRuleCall_1());
-		}
-		this_FloatValue_1=ruleFloatValue
-		{
-			$current = $this_FloatValue_1.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		{
-			/* */
-		}
-		{
-			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getStringValueParserRuleCall_2());
-		}
-		this_StringValue_2=ruleStringValue
-		{
-			$current = $this_StringValue_2.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		{
-			/* */
-		}
-		{
-			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getVectorValueParserRuleCall_3());
-		}
-		this_VectorValue_3=ruleVectorValue
-		{
-			$current = $this_VectorValue_3.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		{
-			/* */
-		}
-		{
-			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getNullValueParserRuleCall_4());
-		}
-		this_NullValue_4=ruleNullValue
-		{
-			$current = $this_NullValue_4.current;
-			afterParserOrEnumRuleCall();
-		}
-		    |
-		(
-			otherlv_5='('
-			{
-				newLeafNode(otherlv_5, grammarAccess.getAtomicValuedExpressionAccess().getLeftParenthesisKeyword_5_0());
-			}
-			{
-				/* */
-			}
-			{
-				newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getValuedExpressionParserRuleCall_5_1());
-			}
-			this_ValuedExpression_6=ruleValuedExpression
-			{
-				$current = $this_ValuedExpression_6.current;
-				afterParserOrEnumRuleCall();
-			}
-			otherlv_7=')'
-			{
-				newLeafNode(otherlv_7, grammarAccess.getAtomicValuedExpressionAccess().getRightParenthesisKeyword_5_2());
-			}
-		)
-		    |
-		{
-			/* */
-		}
-		{
-			newCompositeNode(grammarAccess.getAtomicValuedExpressionAccess().getAtomicExpressionParserRuleCall_6());
-		}
-		this_AtomicExpression_8=ruleAtomicExpression
-		{
-			$current = $this_AtomicExpression_8.current;
 			afterParserOrEnumRuleCall();
 		}
 	)
@@ -20775,18 +20787,26 @@ ruleValueType returns [Enumerator current=null]
 		)
 		    |
 		(
-			enumLiteral_5='clock'
+			enumLiteral_5='json'
 			{
-				$current = grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_5().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_5, grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_5());
+				$current = grammarAccess.getValueTypeAccess().getJSONEnumLiteralDeclaration_5().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_5, grammarAccess.getValueTypeAccess().getJSONEnumLiteralDeclaration_5());
 			}
 		)
 		    |
 		(
-			enumLiteral_6='clock-time'
+			enumLiteral_6='clock'
 			{
-				$current = grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_6().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_6, grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_6());
+				$current = grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_6().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_6, grammarAccess.getValueTypeAccess().getCLOCKEnumLiteralDeclaration_6());
+			}
+		)
+		    |
+		(
+			enumLiteral_7='clock-time'
+			{
+				$current = grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_7().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_7, grammarAccess.getValueTypeAccess().getTIMEEnumLiteralDeclaration_7());
 			}
 		)
 	)

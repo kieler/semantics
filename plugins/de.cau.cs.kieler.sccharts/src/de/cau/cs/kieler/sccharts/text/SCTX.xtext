@@ -450,7 +450,19 @@ enum ValueType returns kexpressions::ValueType:
     PURE="pure" | BOOL="bool" | 
     INT="int" | FLOAT="float" |
     STRING="string" |
+    JSON="json" |
     CLOCK="clock" | TIME="clock-time"; // new: clocks for timed automata
+    
+@Override
+AtomicValuedExpression returns kexpressions::Expression:
+    IntValue
+    | FloatValue 
+    | StringValue
+    | VectorValue
+    | NullValue
+    | JsonValue
+    | '(' ValuedExpression ')'
+    | AtomicExpression;
 
 enum PrimitiveValueType returns kexpressions::ValueType:
     PRIMITIVE="primitive";
