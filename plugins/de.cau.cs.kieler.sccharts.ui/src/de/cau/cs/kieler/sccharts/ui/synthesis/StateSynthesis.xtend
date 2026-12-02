@@ -94,6 +94,8 @@ import static de.cau.cs.kieler.sccharts.ui.synthesis.GeneralSynthesisOptions.*
 import static extension de.cau.cs.kieler.annotations.ide.klighd.CommonSynthesisUtil.*
 import static extension de.cau.cs.kieler.klighd.syntheses.DiagramSyntheses.*
 import de.cau.cs.kieler.kexpressions.VariableDeclaration
+import de.cau.cs.kieler.sccharts.ui.synthesis.hooks.ISynthesisHooks
+import de.cau.cs.kieler.sccharts.ui.synthesis.hooks.SynthesisHooks
 
 /**
  * Transforms {@link State} into {@link KNode} diagram elements.
@@ -472,7 +474,15 @@ class StateSynthesis extends SubSynthesis<State, KNode> {
 
         // Add reference region
         if (state.isReferencing) {
-            node.children += state.createReferenceRegion
+            node.children += {
+                    val result = state.createReferenceRegion
+                    val ISynthesisHooks hooks = getHooks()
+                    if (hooks !== null) {
+                        hooks.invokeHooks(SynthesisHooks.Type.REGION, createControlflowRegion(null), result)
+                    }
+                    result.initiallyCollapse
+                    result
+                }
         }
         
         val returnNodes = <KNode> newArrayList(node)
