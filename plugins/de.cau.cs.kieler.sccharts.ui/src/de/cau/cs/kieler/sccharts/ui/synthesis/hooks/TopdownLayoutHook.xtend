@@ -29,6 +29,7 @@ import org.eclipse.elk.core.options.TopdownNodeTypes
 import org.eclipse.elk.core.options.TopdownSizeApproximator
 
 import static extension de.cau.cs.kieler.klighd.syntheses.DiagramSyntheses.*
+import de.cau.cs.kieler.core.Platform
 
 /**
  * Hook that configures SCCharts to be laid out using top-down layout instead of bottom-up layout.
@@ -55,14 +56,18 @@ class TopdownLayoutHook extends SynthesisHook {
             
     
     override getDisplayedSynthesisOptions() {
-        return #[
-            USE_TOPDOWN_LAYOUT, TOPDOWN_HIERARCHICAL_NODE_ASPECT_RATIO
-        ]
+        if (Platform.isEclipsePlatformRunning()) {
+            return #[]
+        } else {
+            return #[
+                USE_TOPDOWN_LAYOUT, TOPDOWN_HIERARCHICAL_NODE_ASPECT_RATIO
+            ]
+        }
     }
     
     override processState(State state, KNode node) {
-        
         node.setProperty(CoreOptions::TOPDOWN_LAYOUT, USE_TOPDOWN_LAYOUT.booleanValue)
+
         if (USE_TOPDOWN_LAYOUT.booleanValue) {
             node.setLayoutOption(CoreOptions::NODE_SIZE_CONSTRAINTS, EnumSet.noneOf(SizeConstraint))
             node.setLayoutOption(CoreOptions::NODE_SIZE_FIXED_GRAPH_SIZE, true)
