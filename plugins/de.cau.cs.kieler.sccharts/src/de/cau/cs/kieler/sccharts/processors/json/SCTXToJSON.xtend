@@ -118,7 +118,7 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
         val cc = new CodeContainer();
 
         val gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-        this.sourceModel.rootStates.flatMap[it.getAllStates.toIterable].forEach[collectNames]
+        this.sourceModel.rootStates.flatMap[it.getAllScopes.toIterable].forEach[collectNames]
         this.sourceModel.rootStates.forEach[renameState]
         val transformedRoots = this.sourceModel.rootStates.map[transformState];
         val fileName = this.sourceModel.name?.hostcodeSafeName ?: "scchart"
@@ -132,7 +132,7 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
      * Pre-populate the scopeNames set with names that should not be shadowed
      * (i.e. everything that is part of the interface, like the referenced state or variable names.
      */
-    def void collectNames(State state) {
+    def void collectNames(Scope state) {
         if (state.reference !== null) {
             // TODO: if the target is in the same file as the referencing statement, this causes the target to be renamed
             // in the renaming step. Not directly an issue, but weird.
@@ -215,6 +215,7 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
                 transformed.id = region.name;
                 transformed.label = region.label;
                 transformed.states = region.states.map[transformState]
+                transformed.variables = region.declarations.flatMap[transformDeclaration].toList
 
                 transformed
             }

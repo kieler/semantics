@@ -28,6 +28,14 @@ public class Region {
     @SerializedName("states")
     @Expose
     private List<State> states;
+    /**
+     * 
+     * (Required)
+     * 
+     */
+    @SerializedName("variables")
+    @Expose
+    private List<Variable> variables;
 
     /**
      * 
@@ -71,6 +79,24 @@ public class Region {
      */
     public void setStates(List<State> states) {
         this.states = states;
+    }
+
+    /**
+     * 
+     * (Required)
+     * 
+     */
+    public List<Variable> getVariables() {
+        return variables;
+    }
+
+    /**
+     * 
+     * (Required)
+     * 
+     */
+    public void setVariables(List<Variable> variables) {
+        this.variables = variables;
     }
 
 }
