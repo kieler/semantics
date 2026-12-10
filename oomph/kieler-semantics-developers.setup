@@ -2766,6 +2766,18 @@
       <description></description>
     </setupTask>
     <setupTask
+        xsi:type="jdt:JRETask"
+        version="JavaSE-25"
+        location="${jre.location-25}">
+      <description>Register the Java runtime for the Eclipse 2026-12 target.</description>
+    </setupTask>
+    <setupTask
+        xsi:type="jdt:JRETask"
+        version="JavaSE-17"
+        location="${jre.location-17}">
+      <description>Register the Java 17 execution environment used by the ELK projects.</description>
+    </setupTask>
+    <setupTask
         xsi:type="setup:CompoundTask"
         name="Additional Git Repositories">
       <setupTask
@@ -2787,9 +2799,9 @@
       <setupTask
           xsi:type="git:GitCloneTask"
           id="git.clone.elk"
-          remoteURI="git@github.com:eclipse/elk.git"
-          checkoutBranch="master">
-        <description>Clone ELK repository</description>
+          remoteURI="https://github.com/Eddykasp/elk.git"
+          checkoutBranch="mka/eclipse-2026-12-target">
+        <description>Clone the ELK Eclipse 2026-12 compatibility branch</description>
       </setupTask>
       <setupTask
           xsi:type="git:GitCloneTask"
@@ -3024,14 +3036,21 @@
             name="com.google.inject"/>
         <requirement
             name="com.google.guava"
-            versionRange="27.0.0"/>
+            versionRange="[33.8.0.jre,33.8.0.jre]"/>
+        <requirement
+            name="com.ibm.icu"
+            versionRange="[79.1.0,79.1.0]"/>
+        <requirement
+            name="org.apache.commons.logging"
+            versionRange="[1.2.0,1.2.0]"/>
         <requirement
             name="com.google.gson"
             versionRange="2.7.0"/>
         <requirement
             name="edu.umd.cs.piccolo"/>
         <requirement
-            name="org.eclipse.xtext.sdk.feature.group"/>
+            name="org.eclipse.xtext.sdk.feature.group"
+            versionRange="[2.45.0,2.46.0)"/>
         <requirement
             name="org.eclipse.emf.mwe2.launcher.feature.group"/>
         <requirement
@@ -3049,20 +3068,16 @@
         <requirement
             name="de.cau.cs.kieler.websocket.mirror"
             versionRange="10.0.20"/>
-        <requirement
-            name="jakarta.servlet"/>
         <repositoryList
             name="FixedTarget">
           <repository
-              url="https://download.eclipse.org/releases/2024-12"/>
+              url="https://download.eclipse.org/releases/2026-12"/>
           <repository
-              url="https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/release/4.34.0"/>
+              url="https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/release/4.42.0"/>
           <repository
               url="https://kieler.github.io/KLighD/v3.1.0/"/>
           <repository
               url="https://kieler.github.io/jetty-websocket-mirror/10.0.20/"/>
-          <repository
-              url="https://download.eclipse.org/elk/updates/releases/0.10.0/"/>
         </repositoryList>
       </targlet>
     </setupTask>
@@ -3071,11 +3086,12 @@
       <requirement
           name="org.eclipse.elk.sdk.feature.feature.group"/>
       <requirement
-          name="org.eclipse.xtext.sdk.feature.group"/>
+          name="org.eclipse.xtext.sdk.feature.group"
+          versionRange="[2.45.0,2.46.0)"/>
       <repository
           url="https://download.eclipse.org/elk/updates/nightly/"/>
       <repository
-          url="https://download.eclipse.org/releases/2024-12"/>
+          url="https://download.eclipse.org/releases/2026-12"/>
     </setupTask>
   </stream>
   <logicalProjectContainer
