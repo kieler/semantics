@@ -36,6 +36,9 @@ public class Region {
     @SerializedName("variables")
     @Expose
     private List<Variable> variables;
+    @SerializedName("for")
+    @Expose
+    private For _for;
 
     /**
      * 
@@ -97,6 +100,14 @@ public class Region {
      */
     public void setVariables(List<Variable> variables) {
         this.variables = variables;
+    }
+
+    public For getFor() {
+        return _for;
+    }
+
+    public void setFor(For _for) {
+        this._for = _for;
     }
 
 }

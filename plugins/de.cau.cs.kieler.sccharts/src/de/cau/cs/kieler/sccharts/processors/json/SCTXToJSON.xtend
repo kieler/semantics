@@ -217,6 +217,10 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
                 transformed.states = region.states.map[transformState]
                 transformed.variables = region.declarations.flatMap[transformDeclaration].toList
 
+                if (region.counterVariable !== null || region.forStart !== null || region.forEnd !== null) {
+                    transformed.^for = constructFor(region)
+                }
+
                 transformed
             }
             default: {
@@ -224,6 +228,37 @@ public class SCTXToJSON extends Processor<SCCharts, CodeContainer> {
                 null
             }
         }
+    }
+
+    def de.cau.cs.kieler.sccharts.processors.json.For constructFor(ControlflowRegion region) {
+        val constructed = new de.cau.cs.kieler.sccharts.processors.json.For()
+
+        constructed.indexVar = region.counterVariable?.name
+
+        val start = region.forStart
+        constructed.from = switch (start) {
+            IntValue:
+                start.value
+            default: {
+                environment.errors.add(
+                    "For region %s has non integer start value %s.".format(region.name, start.serialize))
+                0
+            }
+        }
+
+        val end = region.forEnd
+
+        constructed.to = switch (end) {
+            IntValue:
+                end.value
+            default: {
+                environment.errors.add(
+                    "For region %s has non integer start value %s.".format(region.name, start.serialize))
+                0
+            }
+        }
+
+        constructed
     }
 
     def de.cau.cs.kieler.sccharts.processors.json.State transformState(State state) {
